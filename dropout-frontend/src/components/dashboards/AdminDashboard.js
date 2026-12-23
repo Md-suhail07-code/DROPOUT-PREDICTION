@@ -69,12 +69,9 @@ const AdminDashboard = () => {
   const handleReset = async () => {
     if (window.confirm("Are you sure you want to reset and clear all data? This cannot be undone.")) {
       try {
-        // Here you would call an API to clear the data on the backend
-        // For now, we'll just simulate the change
-        // await adminAPI.resetData();
         await adminAPI.setDataAddedStatus(false);
         setDataadded(false);
-        setStudents([]); // Clear local state
+        setStudents([]);
         showNotification("Data has been reset.");
       } catch (err) {
         console.error('Failed to reset data', err);
@@ -272,7 +269,7 @@ const AdminDashboard = () => {
       <TopNav onReset={handleReset} />
       {loading ? (
         <div className="flex flex-col justify-center items-center h-screen bg-gray-50">
-          <svg className="animate-spin h-12 w-12 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <svg className="animate-spin h-12 w-12 text-gray-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
@@ -305,14 +302,14 @@ const AdminDashboard = () => {
                     placeholder="Search by name, roll, or email..."
                     value={search}
                     onChange={e => setSearch(e.target.value)}
-                    className="w-full border-gray-300 rounded-lg shadow-sm px-4 py-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                    className="w-full border-gray-300 rounded-lg shadow-sm px-4 py-2 focus:ring-gray-500 focus:border-gray-500 transition"
                   />
                 </div>
 
                 <select
                   value={mentorFilter}
                   onChange={e => setMentorFilter(e.target.value)}
-                  className="border-gray-300 rounded-lg shadow-sm px-4 py-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                  className="border-gray-300 rounded-lg shadow-sm px-4 py-2 focus:ring-gray-500 focus:border-gray-500 transition"
                 >
                   <option value="All">All Mentors</option>
                   {mentors.map(m => (
@@ -381,7 +378,7 @@ const AdminDashboard = () => {
                     {current.map((s, index) => (
                       <tr key={s.id} className={index % 2 === 0 ? 'bg-white hover:bg-indigo-50/50 transition-colors' : 'bg-gray-50 hover:bg-indigo-50/50 transition-colors'}>
                         <td className="px-6 py-4 whitespace-nowrap text-md font-medium text-gray-900">
-                          <Link to={`/admin/students/${s.id}`} className="text-indigo-600 hover:text-indigo-800 hover:underline">
+                          <Link to={`/admin/students/${s.id}`} className="text-gray-600 hover:text-gray-800 hover:underline">
                             {s.name}
                           </Link>
                         </td>
